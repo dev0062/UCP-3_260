@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Arsip surat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1 class="title">Arsip Surat</h1>
+    <div class="actions">
+        <a href="{{ url_for('add') }}"><button class="btn primary">+ input data Surat</button></a>
+    </div>
+    <br>
+    <div class="card-list">
+        {% for s in surat %}
+        <div class="card">
+            <h3>{{ s.nomor_surat }}</h3>
+            <p>{{ s.pengirim }}</p>
+            <p>{{ s.perihal }}</p>
+            <p>{{ s.tanggal }}</p>
+            <div class="card-actions">
+                <a href="{{ url_for('edit', id=s.id) }}"><button class="btn">Berubah</button></a>
+                <a href="{{ url_for('delete', id=s.id) }}"><button class="btn danger">Singkirkan</button></a>
+            </div>
+        </div>
+        {% else %}
+        <p class="empty">Belum ada surat eaa 📬</p>
+        {% endfor %}
+    </div>
+</div>
+</body>
+</html>

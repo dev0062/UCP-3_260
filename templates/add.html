@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tambah Surat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1 class="title">Tambah Surat</h1>
+    <form method="post" class="form">
+        <label>nomor_surat:</label>
+        <input type="INT" name="nomor_surat" required>
+        <label>pengirim:</label>
+        <input type="text" name="pengirim" required>
+        <label>perihal</label>
+        <input type="text" name="perihal" required>
+        <label>tanggal:</label>
+        <input type="INT" name="tanggal" required>
+        <div class="form-actions">
+        <button type="submit" class="btn primary">Simpan</button>
+         <a href="{{ url_for('index') }}"><button type="button" class="btn">Kembali</button></a>
+    </div>
+    </form>
+</div>
+</body>
+</html>
